@@ -8,7 +8,7 @@ public class Main {
         int attempts = 3;
         Random rand = new Random();
         
-        System.out.println("BreadOS beta 0.1.5\nВсе хлебные крошки сохранены!\nВведите пароль для входа в учётную запись системы(" + username + ") или выключите ПК по команде PWR!");
+        System.out.println("BreadOS beta 0.1.8\nВсе хлебные крошки сохранены!\nВведите пароль для входа в учётную запись системы(" + username + ") или выключите ПК по команде PWR!");
         
         String passwordIn = ""; 
         while(true) {
@@ -41,7 +41,7 @@ public class Main {
             
             switch(command) {
                 case "help" -> {
-                    System.out.println("1 - help\n2 - PWR - выключение\n3 - reset - небезопасное выключение\n4 - dir - каталог файлов\n5 - guess - угадай число\n6 - ver - версия КОС\n7 - xguess - угадай число, побольше\n8 - math - калькулятор\n9 - terminate - закончить исполнение файла");
+                    System.out.println("1 - help\n2 - PWR - выключение\n3 - reset - небезопасное выключение\n4 - dir - каталог файлов\n5 - guess - угадай число\n6 - ver - версия КОС\n7 - xguess - угадай число, побольше\n8 - math - калькулятор\n9 - terminate - закончить исполнение файла\n10 - time - дата и время");
                     break;
                 }
                 case "PWR" -> {
@@ -53,35 +53,40 @@ public class Main {
                     throw new RuntimeException("Небезопасное выключение...");
                 }
                 case "dir" -> {
-                    System.out.println("список файлов: \ncommand.java\nguess.java\nxguess.java\ncalc.java");
+                    System.out.println("список файлов: \nMain.java\nGuess.java\nCalculator.java\nTime.java");
                     break;
                 }
                 case "command.java" -> {
-                    System.out.println("ОТКАЗАНО В ДОСТУПЕ");
+                    System.out.println("\\u001B[91m" + "ОТКАЗАНО В ДОСТУПЕ" + "\u001B[0m");
                     break;
                 }
                 case "guess", "guess.java" -> {
-                    guessGame(console, rand, 100);
+                    Guess.guessGame(console, rand, 100);
+                    break;
+                }
+                case "xguess", "guess.java_x" -> {
+                    Guess.guessGame(console, rand, 10000);
                     break;
                 }
                 case "ver" -> {
-                    System.out.println("версия консольной ОС: BreadOS beta 0.1.5\nсписок изменений: \n\nза всеми вопросами - @digidrogen_sulfur_tetraoxid!");
+                    System.out.println("версия консольной ОС: BreadOS beta 0.1.8\nсписок изменений: \nтеперь система разбита на файлы\nдобавлен time с датой и временем\nдобавлены цвета в выводе некоторых программ\nза всеми вопросами - @digidrogen_sulfur_tetraoxid!");
                     break;
                 }
-                case "xguess", "xguess.java" -> {
-                    guessGame(console, rand, 10000);
-                    break;
+                case "math", "calculator.java" -> {
+                	Calculator.mathCalculator(console);
+                	break;
                 }
-                default -> {
-                    System.out.println("неизвестная команда, повторите ввод");
-                    break;
-                }
-                case "math", "calc.java" -> {
-                	mathCalculator(console);
+                case "time", "time.java" -> {
+                	Time.timeApp();
                 	break;
                 }
                 case "terminate command.java" -> {
-                	throw new RuntimeException("CRITICAL_PROCESS_TERMINATED\n®ÜÚÓÉÞÞÍ®ÐÞÉÍÓÉÖÐ´ÅÖ´¶ØÇµ®©ÉÐÅßÆÁÍ©ÐÁÅ©Ú®ØÚÇÞÁÉ®É¼³²€¾«ÜÞ®ÜÚÓÉÞÞÍ®ÐÞÉÍÓÉÖÐ´ÅÖ´¶ØÇµ®©ÉÐÅßÆÁÍ©ÐÁÅ©Ú®ØÚÇÞÁÉ®É¼³²€¾«ÜÞ®ÜÚÓÉÞÞÍ®ÐÞÉÍÓÉÖÐ´ÅÖ´¶ØÇµ®©ÉÐÅßÆÁÍ©ÐÁÅ©Ú®ØÚÇÞÁÉ®É¼³²€¾«ÜÞ®ÜÚÓÉÞÞÍ®ÐÞÉÍÓÉÖÐ´ÅÖ´¶ØÇµ®©ÉÐÅßÆÁÍ©ÐÁÅ©Ú®ØÚÇÞÁÉ®É¼³²€¾«ÜÞ®ÜÚÓÉÞÞÍ®ÐÞÉÍÓÉÖÐ´ÅÖ´¶ØÇµ®©ÉÐÅßÆÁÍ©ÐÁÅ©Ú®ØÚÇÞÁÉ®É¼³²€¾«ÜÞ®ÜÚÓÉÞÞÍ®ÐÞÉÍÓÉÖÐ´ÅÖ´¶ØÇµ®©ÉÐÅßÆÁÍ©ÐÁÅ©Ú®ØÚÇÞÁÉ®É¼³²€¾«ÜÞ®ÜÚÓÉÞÞÍ®ÐÞÉÍÓÉÖÐ´ÅÖ´¶ØÇµ®©ÉÐÅßÆÁÍ©ÐÁÅ©Ú®ØÚÇÞÁÉ®É¼³²€¾«ÜÞ®ÜÚÓÉÞÞÍ®ÐÞÉÍÓÉÖÐ´ÅÖ´¶ØÇµ®©ÉÐÅßÆÁÍ©ÐÁÅ©Ú®ØÚÇÞÁÉ®É¼³²€¾«ÜÞ®ÜÚÓÉÞÞÍ®ÐÞÉÍÓÉÖÐ´ÅÖ´¶ØÇµ®©ÉÐÅßÆÁÍ©ÐÁÅ©Ú®ØÚÇÞÁÉ®É¼³²€¾«ÜÞ®ÜÚÓÉÞÞÍ®ÐÞÉÍÓÉÖÐ´ÅÖ´¶ØÇµ®©ÉÐÅßÆÁÍ©ÐÁÅ©Ú®ØÚÇÞÁÉ®É¼³²€¾«ÜÞ®ÜÚÓÉÞÞÍ®ÐÞÉÍÓÉÖÐ´ÅÖ´¶ØÇµ®©ÉÐÅßÆÁÍ©ÐÁÅ©Ú®ØÚÇÞÁÉ®É¼³²€¾«ÜÞ"); }
+                	throw new RuntimeException("\\u001B[91m" + "CRITICAL_PROCESS_TERMINATED\n®ÜÚÓÉÞÞÍ®ÐÞÉÍÓÉÖÐ´ÅÖ´¶ØÇµ®©ÉÐÅßÆÁÍ©ÐÁÅ©Ú®ØÚÇÞÁÉ®É¼³²€¾«ÜÞ®ÜÚÓÉÞÞÍ®ÐÞÉÍÓÉÖÐ´ÅÖ´¶\nØÇµ®©ÉÐÅßÆÁÍ©ÐÁÅ©Ú®ØÚÇÞÁÉ®É¼³²€¾«ÜÞ®ÜÚÓÉÞÞÍ®ÐÞÉÍÓÉÖÐ´ÅÖ´¶ØÇµ®©ÉÐÅßÆÁÍ©ÐÁÅ©Ú®ØÚÇÞÁÉ®É¼\n³²€¾«ÜÞ®ÜÚÓÉÞÞÍ®ÐÞÉÍÓÉÖÐ´ÅÖ´¶ØÇµ®©ÉÐÅßÆÁÍ©ÐÁÅ©Ú®ØÚÇÞÁÉ®É¼³²€¾«ÜÞ®ÜÚÓÉÞÞÍ®ÐÞÉÍÓÉÖÐ´ÅÖ´¶ØÇµ®©ÉÐÅß\nÆÁÍ©ÐÁÅ©Ú®ØÚÇÞÁÉ®É¼³²€¾«ÜÞ®ÜÚÓÉÞÞÍ®ÐÞÉÍÓÉÖÐ´ÅÖ´¶ØÇµ®©ÉÐÅßÆÁÍ©ÐÁÅ©Ú®ØÚÇÞÁÉ®É¼³²€¾«ÜÞ®ÜÚÓÉÞÞÍ®ÐÞÉÍÓÉÖÐ´ÅÖ´¶ØÇµ®©ÉÐÅßÆÁÍ©ÐÁÅ©Ú®ØÚÇÞÁÉ®É¼³²€¾«ÜÞ®ÜÚÓÉÞÞÍ®ÐÞ\nÉÍÓÉÖÐ´ÅÖ´¶ØÇµ®©ÉÐÅßÆÁÍ©ÐÁÅ©Ú®ØÚÇÞÁÉ®É¼³²€¾«ÜÞ®ÜÚÓÉÞÞÍ®ÐÞÉÍÓÉÖÐ´ÅÖ´¶ØÇµ®©ÉÐÅßÆÁÍ©ÐÁÅ©Ú®ØÚÇÞÁÉ®É¼³\n²€¾«ÜÞ®ÜÚÓÉÞÞÍ®ÐÞÉÍÓÉÖÐ´ÅÖ´¶ØÇµ®©ÉÐÅßÆÁÍ©ÐÁÅ©Ú®ØÚÇÞÁÉ®É¼³²€¾«ÜÞ®ÜÚÓÉÞÞÍ®ÐÞÉÍÓÉÖÐ´ÅÖ´¶ØÇµ®©ÉÐÅßÆÁÍ©ÐÁÅ©Ú®ØÚÇÞÁÉ®É¼³²€¾«ÜÞ" + "\u001B[0m");
+                }
+                default -> {
+                    System.out.println("bad command or file");
+                    break;
+                }
             }
         }
         
@@ -96,97 +101,5 @@ public class Main {
     public static boolean powerOffChecker(String passwordIn) {
         final String powerOffCorrect = "PWR";
         return passwordIn.equals(powerOffCorrect);
-    }
-    
-    public static void guessGame(Scanner console, Random rand, int max) {
-        int number = rand.nextInt(max + 1);
-        System.out.println("Игра угадай число! число загадано, диапазон: 0-" + max + ", для выхода введи exit");
-        
-        while(true) {
-            try {
-                String guess1 = console.nextLine();
-                if(guess1.equals("exit") || guess1.equals("terminate guess.java") || guess1.equals("terminate xguess.java")) {
-                	System.out.println("выход из игры...");
-                	break;
-                }
-                int isCorrect = Integer.parseInt(guess1);
-                
-                if(isCorrect == number) {
-                    System.out.println("ты выиграл! выход из игры в консоль...");
-                    break;
-                }
-                else if(isCorrect < 0 || isCorrect > max) {
-                    System.out.println("твоё предполагаемое число вне заданного диапазона!");
-                }
-                else if(isCorrect < number) {
-                    System.out.println("твоё предполагаемое число меньше загаданного!");
-                }
-                else if(isCorrect > number) {
-                    System.out.println("твоё предполагаемое число больше загаданного!");
-                }
-            }
-            catch(NumberFormatException e) {
-                System.out.println("введено не число!");
-            }
-        }
-    }
-    
-    public static void mathCalculator(Scanner console) {
-        System.out.println("как работает калькулятор:\nсначало вводите первое число(целое или дробь до 15 цифр) потом оператор(+, -, /, *, ^) и снова число\nесли нужен квадратный корень то сначало вводим число после этого оператор(sqrt) а второе число вводим любое от -2 млрд до 2 млрд");
-        System.out.println("для выхода введите exit");
-        while(true) {
-        	double result = 0;
-        	System.out.println("введите число или exit:");
-        
-        	try {
-        		String number1 = console.nextLine();
-        		if(number1.equals("exit") || number1.equals("terminate calc.java")) {
-        			System.out.println("выход из калькулятора...");
-        			break;
-        		}
-        		double Number1 = Double.parseDouble(number1);
-        		
-        		System.out.println("теперь введите оператор:");
-        		String op = console.nextLine();
-        		
-        		if(op.equals("sqrt") && Number1 < 0) {
-        			System.out.println("создатель из европы, а в европе отрицательные корни это ошибка!");
-        			continue;
-        		}
-        		
-        		if(op.equals("sqrt")) {
-        			result = Math.sqrt(Number1);
-        			System.out.println("квадратный корень " + Number1 + " = " + result);
-        			continue;
-        		}
-        
-        		System.out.println("введите второе число:");
-        		String number2 = console.nextLine();
-        		if(number2.equals("exit") || number2.equals("terminate calc.java")) {
-        			System.out.println("выход из калькулятора...");
-        			break;
-        		}
-        		double Number2 = Double.parseDouble(number2);
-        
-        			switch(op) {
-        			case "+" -> result = Number1 + Number2;
-        			case "-" -> result = Number1 - Number2;
-        			case "*" -> result = Number1 * Number2;
-        			case "/" -> {
-        				if(Number2 == 0 ) {
-        					System.out.println("на ноль делить нельзя!");
-        				}
-        				else {
-        					result = Number1 / Number2;
-        				}
-        			}
-        			case "^" -> result = Math.pow(Number1, Number2);
-        		}
-        		System.out.println(Number1 + " " + op + " " + Number2 + " = " + result);
-       		}
-        	catch(NumberFormatException e) {
-        		System.out.println("это не число!");
-        	}
-        }
     }
 }
